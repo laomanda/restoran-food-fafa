@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Font Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Komponen kustom */
+@layer components {
+  .card {
+    @apply bg-white dark:bg-slate-900/70 backdrop-blur rounded-2xl shadow-soft border border-slate-200/60 dark:border-white/10;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium transition;
+  }
+  .btn-primary {
+    /* Menggunakan warna palet kita */
+    @apply btn bg-gold-leaf text-dark-shrine font-semibold hover:scale-[1.03] hover:shadow-lg;
+  }
+}
+
+/* ================================
+   Luxury Scrollbar v1.0 (Food Fafa)
+   ================================ */
+
+/* Preferensi warna dasar (boleh diubah sesuai brand) */
+:root{
+  --sb-track: transparent;               /* bisa: rgba(148,163,184,.08) utk jejak tipis */
+  --sb-thumb-1: #7dd3fc;                 /* sky-300 */
+  --sb-thumb-2: #38bdf8;                 /* sky-400 (mid) */
+  --sb-thumb-3: #0ea5e9;                 /* sky-600 */
+  --sb-thumb-active: #0369a1;            /* sky-700 */
+  --sb-ring: rgba(255,255,255,.65);      /* ring putih gelas */
+  --sb-inner: rgba(2,6,23,.06);          /* inner ring (slate-950 ~) */
+  --sb-shadow: rgba(2,6,23,.12);
+  --sb-shadow-hover: rgba(2,6,23,.18);
+}
+
+/* Dark mode (kalau pakai class .dark di <html> / <body>) */
+.dark{
+  --sb-track: transparent;               /* bisa: rgba(15,23,42,.35) utk ada track */
+  --sb-thumb-1: #38bdf8;                 /* mulai lebih gelap */
+  --sb-thumb-2: #0ea5e9;
+  --sb-thumb-3: #0284c7;                 /* sky-700-ish */
+  --sb-thumb-active: #0369a1;
+  --sb-ring: rgba(30,41,59,.9);          /* ring gelap */
+  --sb-inner: rgba(2,6,23,.16);
+  --sb-shadow: rgba(0,0,0,.25);
+  --sb-shadow-hover: rgba(0,0,0,.35);
+}
+
+/* Kelas utama: tempelkan ke elemen yang scroll */
+.scrollbar-luxe{
+  scrollbar-gutter: stable both-edges;   /* cegah layout loncat */
+  scrollbar-width: thin;                 /* Firefox ketebalan */
+  scrollbar-color: var(--sb-inner) var(--sb-track);
+}
+
+/* -------- Chrome / Edge / Safari -------- */
+.scrollbar-luxe::-webkit-scrollbar{
+  width: 10px;                           /* ubah ke 8–12px sesuai selera */
+  height: 10px;
+}
+.scrollbar-luxe::-webkit-scrollbar-track{
+  background: var(--sb-track);
+}
+
+/* Hover & Active state */
+.scrollbar-luxe:hover::-webkit-scrollbar-thumb{
+  background: linear-gradient(180deg,
+              var(--sb-inner),
+              var(--sb-inner));
+  box-shadow:
+    inset 0 0 0 2px var(--sb-inner),
+    0 3px 10px var(--sb-shadow-hover);
+}
+.scrollbar-luxe::-webkit-scrollbar-thumb:active{
+  background: linear-gradient(180deg,
+              var(--sb-inner),
+              var(--sb-inner));
+}
+
+/* -------- Aksesibilitas -------- */
+@media (prefers-reduced-motion: reduce){
+  .scrollbar-luxe::-webkit-scrollbar-thumb{
+    transition: none;
+  }
+}
